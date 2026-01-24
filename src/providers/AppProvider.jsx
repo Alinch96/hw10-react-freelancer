@@ -1,6 +1,6 @@
 import { AppContext } from "@/context/AppContext";
 import { useEffect, useReducer } from "react";
-import rootReducer from "@/reducers/RootReducer";
+import rootReducer from "@/reducers/rootReducer";
 
 const INITIAL_STATE = {
   travel: {
