@@ -1,0 +1,503 @@
+.notFoundPage {
+  background: linear-gradient(
+    135deg,
+    var(--background-primary) 0%,
+    var(--background-secondary) 100%
+  );
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+}
+
+.mainContent {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.errorCode {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.number {
+  font-size: 120px;
+  font-weight: 900;
+  color: var(--primary-500);
+  line-height: 1;
+  text-shadow:
+    0 4px 20px rgba(25, 118, 210, 0.2),
+    0 0 0 10px rgba(25, 118, 210, 0.05);
+  animation: numberPulse 2s ease-in-out infinite alternate;
+}
+
+.busIcon {
+  font-size: 80px;
+  animation: busBounce 3s ease-in-out infinite;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+}
+
+@keyframes numberPulse {
+  from {
+    transform: scale(1);
+    text-shadow:
+      0 4px 20px rgba(25, 118, 210, 0.2),
+      0 0 0 10px rgba(25, 118, 210, 0.05);
+  }
+  to {
+    transform: scale(1.05);
+    text-shadow:
+      0 6px 30px rgba(25, 118, 210, 0.3),
+      0 0 0 15px rgba(25, 118, 210, 0.1);
+  }
+}
+
+@keyframes busBounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) rotate(-5deg);
+  }
+  75% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+.errorContent {
+  margin-bottom: 60px;
+}
+
+.title {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 24px 0;
+  background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.message {
+  margin-bottom: 40px;
+}
+
+.text,
+.suggestion {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0 0 16px 0;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.suggestion {
+  color: var(--primary-500);
+  font-weight: 600;
+}
+.primaryActions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.homeButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+  color: white;
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.homeButton:hover {
+  background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.backButton {
+  padding: 16px 32px;
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.backButton:hover {
+  background-color: var(--background-tertiary);
+  border-color: var(--primary-300);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.buttonIcon {
+  font-size: 20px !important;
+}
+.destinations {
+  margin-bottom: 60px;
+  padding: 40px;
+  background-color: var(--background-primary);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-md);
+}
+
+.destinationsTitle {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 12px 0;
+}
+
+.destinationsSubtitle {
+  color: var(--text-tertiary);
+  font-size: 16px;
+  margin: 0 0 32px 0;
+}
+
+.destinationsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.destinationCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background-color: var(--background-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.destinationCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-500), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.destinationCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-300);
+}
+
+.destinationCard:hover::before {
+  opacity: 1;
+}
+
+.destinationIcon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+  border-radius: var(--radius-round);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.destinationIcon svg {
+  font-size: 24px !important;
+}
+
+.destinationName {
+  flex: 1;
+  text-align: left;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.destinationArrow {
+  color: var(--primary-500);
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+.destinationCard:hover .destinationArrow {
+  transform: translateX(4px);
+}
+
+.tips {
+  margin-bottom: 60px;
+}
+
+.tipsTitle {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 32px 0;
+  text-align: center;
+}
+
+.tipsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.tipCard {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  background-color: var(--background-primary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  transition: all 0.3s ease;
+}
+
+.tipCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-300);
+}
+
+.tipNumber {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--accent-500), var(--accent-600));
+  border-radius: var(--radius-round);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.tipContent {
+  flex: 1;
+  text-align: left;
+}
+
+.tipContent h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.tipContent p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+.decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.decoration {
+  position: absolute;
+  font-size: 32px;
+  opacity: 0.1;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.bus {
+  top: 10%;
+  left: 5%;
+  animation: floatBus 20s linear infinite;
+}
+
+.hotel {
+  top: 20%;
+  right: 10%;
+  animation: floatHotel 25s linear infinite reverse;
+}
+
+.luggage {
+  bottom: 30%;
+  left: 15%;
+  animation: floatLuggage 18s linear infinite;
+}
+
+.map {
+  bottom: 20%;
+  right: 5%;
+  animation: floatMap 22s linear infinite reverse;
+}
+
+@keyframes floatBus {
+  0% {
+    transform: translateX(-100px) translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateX(calc(100vw + 100px)) translateY(200px) rotate(360deg);
+  }
+}
+
+@keyframes floatHotel {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(calc(100vh + 100px)) rotate(360deg);
+  }
+}
+
+@keyframes floatLuggage {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-50px) rotate(180deg);
+  }
+}
+
+@keyframes floatMap {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateX(50px) rotate(180deg);
+  }
+  100% {
+    transform: translateX(0) rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .notFoundPage {
+    padding: 20px 0;
+  }
+
+  .number {
+    font-size: 80px;
+  }
+
+  .busIcon {
+    font-size: 60px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .text,
+  .suggestion {
+    font-size: 16px;
+  }
+
+  .destinations {
+    padding: 24px;
+  }
+
+  .destinationsTitle {
+    font-size: 24px;
+  }
+
+  .destinationsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .tipsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .tipCard {
+    padding: 20px;
+  }
+
+  .helpCard {
+    padding: 32px 24px;
+  }
+
+  .primaryActions {
+    flex-direction: column;
+  }
+
+  .homeButton,
+  .backButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .decoration {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .number {
+    font-size: 60px;
+  }
+
+  .busIcon {
+    font-size: 40px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .errorCode {
+    gap: 10px;
+  }
+
+  .destinationCard {
+    padding: 16px;
+  }
+
+  .destinationIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .destinationIcon svg {
+    font-size: 20px !important;
+  }
+}

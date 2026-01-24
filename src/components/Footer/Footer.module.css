@@ -1,0 +1,104 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.bookingInfo {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.infoCard {
+  background: linear-gradient(135deg, var(--primary-50), var(--background-tertiary));
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid var(--primary-200);
+}
+
+.infoTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-600);
+  margin: 0 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.infoList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.infoList li {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-left: 28px;
+  position: relative;
+}
+
+.infoList li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--success-500);
+  font-weight: bold;
+}
+
+.contactCard {
+  background: linear-gradient(135deg, var(--accent-50), var(--accent-100));
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid var(--accent-200);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contactTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-700);
+  margin: 0 0 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.contactText {
+  color: var(--accent-800);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.phoneLink {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent-500);
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 20px;
+  background-color: white;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--accent-300);
+  transition: all 0.3s ease;
+}
+
+.phoneLink:hover {
+  background-color: var(--accent-500);
+  color: white;
+  border-color: var(--accent-500);
+  transform: scale(1.05);
+}

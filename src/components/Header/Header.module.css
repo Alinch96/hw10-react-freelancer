@@ -1,0 +1,319 @@
+.header {
+  background-color: var(--background-secondary);
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  background-color: rgba(var(--background-secondary-rgb), 0.95);
+  box-shadow: var(--shadow-sm);
+}
+
+.container  {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+nav {
+  flex: 1;
+}
+
+.linksList {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.linksList li {
+  position: relative;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, var(--primary-500), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.link:hover {
+  color: var(--text-primary);
+  background-color: var(--background-tertiary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.link:hover::before {
+  opacity: 0.1;
+}
+
+.link.active {
+  color: var(--primary-500);
+  background-color: var(--primary-50);
+  border: 1px solid var(--primary-200);
+  box-shadow: var(--shadow-sm);
+}
+
+.link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-500), var(--accent-500));
+  border-radius: 2px;
+  animation: pulse 2s infinite;
+}
+
+.link.active::before {
+  opacity: 0.15;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    width: 20px;
+  }
+  50% {
+    opacity: 0.7;
+    width: 30px;
+  }
+}
+
+.container :global(.themeToggle) {
+  margin-left: 24px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .container > .container {
+    height: 60px;
+    padding: 0 16px;
+  }
+
+  .linksList {
+    gap: 1px;
+  }
+
+  .link {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container > .container {
+    flex-direction: column;
+    height: auto;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  .linksList {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .link {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .container :global(.themeToggle) {
+    margin-left: 0;
+    align-self: flex-end;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+  }
+}
+
+.container.scrolled {
+  height: 60px;
+  box-shadow: var(--shadow-md);
+}
+
+.container.scrolled .link {
+  padding: 10px 20px;
+  font-size: 15px;
+}
+
+:global(.dark-theme) .container {
+  background-color: rgba(30, 30, 30, 0.95);
+  border-bottom-color: var(--border-light);
+}
+
+:global(.dark-theme) .link {
+  color: var(--text-secondary);
+}
+
+:global(.dark-theme) .link:hover {
+  color: var(--text-primary);
+  background-color: var(--background-tertiary);
+}
+
+:global(.dark-theme) .link.active {
+  color: var(--primary-300);
+  background-color: var(--primary-900);
+  border-color: var(--primary-700);
+}
+
+:global(.dark-theme) .link.active::after {
+  background: linear-gradient(90deg, var(--primary-300), var(--accent-400));
+}
+
+.linksList li:hover .link:not(.active) {
+  background-color: var(--background-tertiary);
+}
+
+.linksList::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border-light),
+    transparent
+  );
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container {
+  animation: slideIn 0.5s ease-out;
+}
+
+.linksList li:nth-child(1) .link {
+  animation-delay: 0.1s;
+}
+.linksList li:nth-child(2) .link {
+  animation-delay: 0.2s;
+}
+.linksList li:nth-child(3) .link {
+  animation-delay: 0.3s;
+}
+.linksList li:nth-child(4) .link {
+  animation-delay: 0.4s;
+}
+
+.link {
+  animation: fadeInUp 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--accent-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+.link.active::before {
+  content: "●";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 8px;
+  color: var(--accent-500);
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+.link.highlight {
+  background-color: var(--accent-50);
+  border: 1px solid var(--accent-200);
+  animation: highlightPulse 1.5s infinite;
+}
+
+@keyframes highlightPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--accent-500-rgb, 211, 47, 47), 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(var(--accent-500-rgb, 211, 47, 47), 0);
+  }
+}
+
+.link.active {
+  position: relative;
+}
+
+.link.active .progressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-500), var(--accent-500));
+  border-radius: 1px;
+  animation: progress 20s linear infinite;
+}
+
+@keyframes progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}

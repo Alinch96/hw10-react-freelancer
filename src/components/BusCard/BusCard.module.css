@@ -1,0 +1,485 @@
+.busCard {
+  background-color: var(--background-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.busCard:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+  border-color: var(--primary-300);
+}
+
+.busCard.premium {
+  border-color: var(--accent-300);
+  box-shadow: 0 4px 20px rgba(231, 57, 53, 0.1);
+}
+
+.busCard.premium:hover {
+  border-color: var(--accent-400);
+  box-shadow: 0 8px 30px rgba(231, 57, 53, 0.15);
+}
+
+.premiumBadge {
+  position: absolute;
+  top: 7px;
+  right: 20px;
+  background: linear-gradient(135deg, var(--accent-500), var(--accent-600));
+  color: white;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 10;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badgeIcon {
+  font-size: 16px !important;
+}
+
+.cardContent {
+  padding: 24px;
+}
+
+.topSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.carrierInfo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.carrierLogo {
+  width: 100px;
+  height: 60px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+  background: var(--background-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  padding: 4px;
+  transition: transform 0.3s ease;
+}
+
+.busCard:hover .logo {
+  transform: scale(1.05);
+}
+
+.carrierDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.carrierHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carrierIcon {
+  color: var(--primary-500) !important;
+  font-size: 24px !important;
+}
+
+.carrierName {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.ratingSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.starsContainer {
+  display: flex;
+  gap: 2px;
+}
+
+.starIcon {
+  font-size: 18px !important;
+  color: #ffc107 !important;
+}
+
+.halfStar {
+  position: relative;
+  overflow: hidden;
+}
+
+.emptyStar {
+  color: var(--text-disabled) !important;
+}
+
+.ratingValue {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary-600);
+  background: var(--primary-50);
+  padding: 2px 10px;
+  border-radius: var(--radius-round);
+}
+
+.placesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.placesBadge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--background-primary);
+  border: 2px solid var(--primary-200);
+  border-radius: var(--radius-md);
+  padding: 12px 20px;
+}
+
+.seatIcon {
+  color: var(--primary-500) !important;
+  font-size: 28px !important;
+}
+
+.placesInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.placesCount {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary-600);
+  line-height: 1;
+}
+
+.placesLabel {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  text-align: center;
+  margin-top: 4px;
+}
+
+.timeInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.timeIcon {
+  color: var(--accent-500) !important;
+  font-size: 18px !important;
+}
+
+.divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+  margin: 20px 0;
+  border: none;
+}
+
+.busCard.premium .divider {
+  background: linear-gradient(90deg, transparent, var(--accent-300), transparent);
+}
+
+.facilitiesSection {
+  margin-bottom: 24px;
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.titleAccent {
+  color: var(--accent-500);
+  position: relative;
+}
+
+.titleAccent::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-500);
+  border-radius: 1px;
+}
+
+.facilitiesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.importantWrapper {
+  position: relative;
+}
+
+.importantWrapper::before {
+  content: '★';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  color: var(--accent-500);
+  font-size: 12px;
+  z-index: 2;
+  background: var(--background-primary);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.bottomSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.priceInfo {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.priceLabel {
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+
+.priceContainer {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.priceValue {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent-500);
+  line-height: 1;
+}
+
+.currency {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-500);
+}
+
+.priceNote {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.discountBadge {
+  background: linear-gradient(135deg, var(--accent-50), var(--accent-100));
+  border: 1px solid var(--accent-200);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.discountText {
+  color: var(--accent-700);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.selectButton {
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.selectButton:hover {
+  background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.detailsButton {
+  background-color: transparent;
+  color: var(--primary-500);
+  border: 2px solid var(--primary-300);
+  padding: 10px 26px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.detailsButton:hover {
+  background-color: var(--primary-50);
+  border-color: var(--primary-500);
+  transform: translateY(-2px);
+}
+
+.buttonText {
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .topSection {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  
+  .placesSection {
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .cardContent {
+    padding: 20px;
+  }
+  
+  .carrierInfo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .carrierLogo {
+    width: 120px;
+    height: 70px;
+  }
+  
+  .carrierName {
+    font-size: 20px;
+  }
+  
+  .facilitiesGrid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  
+  .bottomSection {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  
+  .pricing {
+    width: 100%;
+    align-items: center;
+  }
+  
+  .actions {
+    width: 100%;
+  }
+  
+  .selectButton, .detailsButton {
+    flex: 1;
+    justify-content: center;
+  }
+  
+  .premiumBadge {
+    top: 16px;
+    right: 16px;
+    padding: 5px 12px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cardContent {
+    padding: 16px;
+  }
+  
+  .carrierName {
+    font-size: 18px;
+  }
+  
+  .placesBadge {
+    padding: 10px 16px;
+  }
+  
+  .placesCount {
+    font-size: 24px;
+  }
+  
+  .priceValue {
+    font-size: 28px;
+  }
+  
+  .facilitiesGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .actions {
+    flex-direction: column;
+  }
+}
